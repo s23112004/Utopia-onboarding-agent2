@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Utopia Onboarding Agent</title>
+</head>
+<body>
+
+    <h2>🤖 Utopia Onboarding Agent</h2>
+
+    <input id="name" placeholder="Fellow name" />
+    <br><br>
+
+    <input id="date" placeholder="Start date (YYYY-MM-DD)" />
+    <br><br>
+
+    <button onclick="sendData()">Start Onboarding</button>
+
+    <p id="result"></p>
+
+    <script>
+        async function sendData() {
+            const name = document.getElementById("name").value;
+            const date = document.getElementById("date").value;
+
+            const response = await fetch("http://127.0.0.1:8000/onboard", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    fellow_name: name,
+                    start_date: date
+                })
+            });
+
+            const data = await response.json();
+            document.getElementById("result").innerText =
+                JSON.stringify(data, null, 2);
+        }
+    </script>
+
+</body>
+</html>
